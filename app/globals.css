@@ -92,3 +92,38 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* Navy & White professional portfolio theme */
+:root {
+  --background: 210 33% 98%;
+  --foreground: 216 52% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 216 52% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 216 52% 20%;
+  --primary: 216 52% 20%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 213 36% 94%;
+  --secondary-foreground: 216 52% 20%;
+  --muted: 213 30% 95%;
+  --muted-foreground: 214 18% 45%;
+  --accent: 213 36% 94%;
+  --accent-foreground: 216 52% 20%;
+  --border: 213 25% 88%;
+  --input: 213 25% 88%;
+  --ring: 212 32% 48%;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { font-family: Arial, Helvetica, sans-serif; background: #F7F9FC; color: #263B57; }
+::selection { background: #DCE6F1; color: #172B4D; }
+section { scroll-margin-top: 80px; }
+section h2 { color: #172B4D !important; letter-spacing: -0.025em; }
+section h3 { color: #243D5D; }
+section p { line-height: 1.75; }
+section .bg-gradient-to-br { background-image: none !important; background-color: #F7F9FC !important; }
+section .text-purple-500, section .text-purple-600, section .text-blue-500, section .text-blue-600 { color: #385A80 !important; }
+section .bg-purple-50, section .bg-blue-50, section .bg-purple-100, section .bg-blue-100 { background-color: #EAF0F7 !important; }
+section .border-purple-100, section .border-blue-100 { border-color: #D8E1EE !important; }
+section .bg-blue-500, section .bg-purple-500 { background-color: #29466B !important; }
+section .hover\\:bg-blue-600:hover, section .hover\\:bg-purple-600:hover { background-color: #172B4D !important; }
+a { transition: color .2s ease, background-color .2s ease; }

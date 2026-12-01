@@ -141,7 +141,7 @@ export default function AboutSection() {
   ]
 
   return (
-    <section id="about" className="py-20 bg-gradient-to-br from-purple-50/50 via-white to-blue-50/50" ref={ref}>
+    <section id="about" className="py-20 bg-white" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -156,14 +156,10 @@ export default function AboutSection() {
 
           <motion.div variants={itemVariants} className="mb-12">
             <p className="text-base text-gray-700 leading-relaxed mb-6">
-              I'm Windy Destiana Sari, an Informatics Engineering student at Politeknik Negeri Semarang with a passion
-              for creating intuitive and impactful digital experiences. I specialize in UI/UX design and frontend
-              development, with expertise in tools like Figma and Flutter.
+              Saya Windy Destiana Sari, lulusan D3 Teknik Informatika dari Politeknik Negeri Semarang dengan IPK 3,86. Saya memiliki pengalaman magang sebagai UI/UX Designer serta pengalaman mengerjakan proyek sistem secara individu maupun bersama tim.
             </p>
             <p className="text-base text-gray-700 leading-relaxed">
-              I enjoy working at the intersection of design and development, where I can turn ideas into well-crafted and functional digital experiences.
-              I'm eager to contribute to innovative projects and grow my
-              skills in a dynamic internship environment.
+              Saya tertarik pada analisis kebutuhan, perancangan dan pengembangan sistem, dokumentasi, serta koordinasi pengerjaan proyek. Saya terbuka untuk mempelajari hal baru dan mengembangkan kemampuan profesional melalui pengalaman kerja.
             </p>
           </motion.div>
 

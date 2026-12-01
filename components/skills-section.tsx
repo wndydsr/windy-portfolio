@@ -2,100 +2,56 @@
 
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
-import { Figma, Code, Palette, Users, MessageSquare, Clock } from "lucide-react"
+import { Database, FileText, Figma, Code2, Users, MessageSquare, Clock, Palette, Workflow } from "lucide-react"
+
+const groups = [
+  {
+    title: "System & Data",
+    description: "Dasar pengelolaan dan pemahaman sistem informasi.",
+    icon: Workflow,
+    skills: ["System Analysis (Basic)", "Database & SQL", "SDLC Fundamentals", "Frontend Development (Basic)"],
+  },
+  {
+    title: "Design & Productivity Tools",
+    description: "Perangkat yang pernah digunakan dalam proyek dan kegiatan.",
+    icon: Figma,
+    skills: ["Figma", "Canva", "CorelDRAW", "Microsoft Word", "Microsoft Excel (Basic)", "Microsoft PowerPoint"],
+  },
+  {
+    title: "Professional Skills",
+    description: "Kemampuan kerja yang dikembangkan melalui proyek dan kolaborasi.",
+    icon: Users,
+    skills: ["Teamwork", "Communication", "Time Management", "Problem Solving", "Adaptability", "Documentation"],
+  },
+]
 
 export default function SkillsSection() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  })
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  }
-
-  const skills = [
-    {
-      category: "Design Tools",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-100",
-      items: [
-        { name: "Figma", icon: <Figma className="h-5 w-5" />, color: "text-blue-500" },
-        { name: "CorelDRAW", icon: <Palette className="h-5 w-5" />, color: "text-blue-500" },
-        { name: "Canva", icon: <Palette className="h-5 w-5" />, color: "text-blue-500" },
-      ],
-    },
-    {
-      category: "Development Tools",
-      bgColor: "bg-purple-50",
-      borderColor: "border-purple-100",
-      items: [
-        { name: "Flutter", icon: <Code className="h-5 w-5" />, color: "text-purple-500" },
-        { name: "HTML", icon: <Code className="h-5 w-5" />, color: "text-purple-500" },
-        { name: "CSS", icon: <Code className="h-5 w-5" />, color: "text-purple-500" },
-        { name: "JavaScript", icon: <Code className="h-5 w-5" />, color: "text-purple-500" },
-      ],
-    },
-    {
-      category: "Interpersonal Skills",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-100",
-      items: [
-        { name: "Teamwork", icon: <Users className="h-5 w-5" />, color: "text-blue-600" },
-        { name: "Communication", icon: <MessageSquare className="h-5 w-5" />, color: "text-blue-600" },
-        { name: "Time Management", icon: <Clock className="h-5 w-5" />, color: "text-blue-600" },
-      ],
-    },
-  ]
-
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
   return (
-    <section id="skills" className="py-16 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/50" ref={ref}>
-      <div className="container mx-auto px-4">
-        <motion.div variants={containerVariants} initial="hidden" animate={inView ? "visible" : "hidden"}>
-          <motion.div variants={itemVariants} className="text-center mb-10">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">Skills</h2>
-            <div className="h-1 w-16 bg-blue-500 mx-auto"></div>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {skills.map((skillGroup, groupIndex) => (
-              <motion.div
-                key={groupIndex}
-                variants={itemVariants}
-                className={`${skillGroup.bgColor} rounded-xl p-6 border ${skillGroup.borderColor} shadow-sm hover:shadow-md transition-all duration-300`}
-              >
-                <h3 className="text-lg font-medium text-gray-900 mb-4">{skillGroup.category}</h3>
-                <div className="grid grid-cols-1 gap-2">
-                  {skillGroup.items.map((skill, skillIndex) => (
-                    <div
-                      key={skillIndex}
-                      className="flex items-center p-3 bg-white/70 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
-                    >
-                      <div className={skill.color}>{skill.icon}</div>
-                      <span className="text-sm text-gray-800 ml-3 font-medium">{skill.name}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+    <section id="skills" ref={ref} className="py-20 bg-[#F3F6FA]">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
+          <div className="mb-10 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#547AA5] mb-3">Capabilities</p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#172B4D]">Skills & Tools</h2>
+            <p className="mt-3 text-slate-600 leading-relaxed">Kemampuan yang saya gunakan dan kembangkan melalui pendidikan, pengalaman magang, serta pengerjaan proyek.</p>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {groups.map((group, index) => {
+              const Icon = group.icon
+              return (
+                <motion.div key={group.title} initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: index * 0.12 }} className="bg-white border border-[#DCE4EE] rounded-2xl p-6 shadow-sm">
+                  <div className="w-11 h-11 rounded-xl bg-[#EAF0F7] flex items-center justify-center text-[#24466F]"><Icon size={21} /></div>
+                  <h3 className="mt-5 text-lg font-semibold text-[#172B4D]">{group.title}</h3>
+                  <p className="mt-2 text-sm text-slate-500 leading-relaxed">{group.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {group.skills.map(skill => <span key={skill} className="px-3 py-1.5 rounded-full bg-[#F3F6FA] border border-[#E1E8F0] text-xs font-medium text-[#344B68]">{skill}</span>)}
+                  </div>
+                </motion.div>
+              )
+            })}
+          </div>
+          <p className="mt-5 text-xs text-slate-500">Catatan: tingkat kemampuan disesuaikan dengan pengalaman yang pernah digunakan; beberapa area masih terus saya pelajari.</p>
         </motion.div>
       </div>
     </section>

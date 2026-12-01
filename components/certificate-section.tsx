@@ -1,143 +1,202 @@
+
 "use client"
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Award } from "lucide-react"
+import { X, Award, ExternalLink } from "lucide-react"
 
-const certificates = [
-	{
-		title: "Career Essentials in Generative AI",
-		issuer: "Microsoft & LinkedIn Learning",
-		year: "2024",
-		image: "/images/sertifikat-1.png",
-		pdf: "/certificates/sertifikat1.pdf",
-	},
-	{
-		title: "What is Generative AI?",
-		issuer: "LinkedIn Learning",
-		year: "2024",
-		image: "/images/sertifikat-2.png",
-		pdf: "/certificates/sertifikat2.pdf",
-	},
-    {
-		title: "Database Design – Oracle Academy",
-		issuer: "Oracle Academy",
-		year: "2024",
-		image: "/images/sertifikat-3.png",
-		pdf: "/certificates/sertifikat3.pdf",
-	},
-	{
-		title: "Database Programming with SQL",
-		issuer: "Oracle Academy",
-		year: "2024",
-		image: "/images/sertifikat-4.png",
-		pdf: "/certificates/sertifikat4.pdf",
-	},
+type Certificate = {
+  title: string
+  issuer: string
+  year: string
+  image: string
+  pdf?: string
+  verificationUrl?: string
+  credential?: string
+  validUntil?: string
+}
+
+const certificates: Certificate[] = [
+  {
+    title: "MikroTik Certified Network Associate (MTCNA)",
+    issuer: "MikroTik",
+    year: "2026",
+    image: "/images/mtcna.png",
+    credential: "2602NA8023",
+    validUntil: "25 Februari 2029",
+    verificationUrl: "https://mikrotik.com/certificates",
+  },
+  {
+    title: "Career Essentials in Generative AI",
+    issuer: "Microsoft & LinkedIn Learning",
+    year: "2024",
+    image: "/images/sertifikat-1.png",
+    pdf: "/certificates/sertifikat1.pdf",
+  },
+  {
+    title: "What is Generative AI?",
+    issuer: "LinkedIn Learning",
+    year: "2024",
+    image: "/images/sertifikat-2.png",
+    pdf: "/certificates/sertifikat2.pdf",
+  },
+  {
+    title: "Database Design – Oracle Academy",
+    issuer: "Oracle Academy",
+    year: "2024",
+    image: "/images/sertifikat-3.png",
+    pdf: "/certificates/sertifikat3.pdf",
+  },
+  {
+    title: "Database Programming with SQL",
+    issuer: "Oracle Academy",
+    year: "2024",
+    image: "/images/sertifikat-4.png",
+    pdf: "/certificates/sertifikat4.pdf",
+  },
 ]
 
 export default function CertificateSection() {
-	const [selected, setSelected] = useState<null | typeof certificates[0]>(null)
+  const [selected, setSelected] = useState<Certificate | null>(null)
 
-	return (
-		<section
-			id="certificate"
-			className="py-20 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/50 dark:from-neutral-900 dark:via-black dark:to-neutral-900"
-		>
-			<div className="container mx-auto px-4">
-				<h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-					Certificates
-				</h2>
+  return (
+    <section id="certificate" className="py-20 bg-[#F3F6FA]">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="mb-10 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#547AA5] mb-3">
+            Achievements
+          </p>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#172B4D]">
+            Certificates
+          </h2>
+          <p className="mt-3 text-sm text-slate-600">
+            Sertifikasi dan pelatihan yang telah saya selesaikan.
+          </p>
+        </div>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-					{certificates.map((cert, idx) => (
-						<motion.div
-							key={idx}
-							whileHover={{ scale: 1.03, y: -4 }}
-							className="relative rounded-2xl overflow-hidden bg-white/10 shadow-lg border border-white/10 group cursor-pointer transition duration-300 flex flex-col"
-							onClick={() => setSelected(cert)}
-						>
-							{/* Gambar Sertifikat */}
-							<div className="relative h-40 md:h-48 w-full overflow-hidden bg-white flex items-center justify-center">
-								<img
-									src={cert.image}
-									alt={cert.title}
-									className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-								/>
-								{/* Badge */}
-								<span className="absolute top-2 right-2 bg-white/90 rounded-full p-1 shadow-lg shadow-yellow-400/40 ring-2 ring-yellow-200 flex items-center justify-center">
-									<Award className="w-5 h-5 text-yellow-500" />
-								</span>
-							</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {certificates.map((cert, idx) => (
+            <motion.button
+              key={cert.title}
+              type="button"
+              whileHover={{ scale: 1.02, y: -4 }}
+              onClick={() => setSelected(cert)}
+              className="text-left relative rounded-2xl overflow-hidden bg-white shadow-sm border border-[#DCE4EE] group transition duration-300 flex flex-col"
+            >
+              <div className="relative h-48 w-full overflow-hidden bg-white flex items-center justify-center">
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <span className="absolute top-3 right-3 bg-white rounded-full p-1.5 shadow-sm border border-[#E5EAF0]">
+                  <Award className="w-5 h-5 text-[#547AA5]" />
+                </span>
+              </div>
 
-							{/* Info Sertifikat */}
-							<div className="bg-purple-100/80 dark:bg-purple-900/80 px-5 pt-4 pb-3">
-								<h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-1 leading-tight">{cert.title}</h3>
-								<div className="flex items-center justify-between text-xs md:text-sm text-purple-700 dark:text-purple-100/90">
-									<span>{cert.issuer}</span>
-									<span>{cert.year}</span>
-								</div>
-							</div>
+              <div className="px-5 py-4 flex-1">
+                <h3 className="text-base font-bold text-[#172B4D] mb-2 leading-snug">
+                  {cert.title}
+                </h3>
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>{cert.issuer}</span>
+                  <span>{cert.year}</span>
+                </div>
+                {cert.credential && (
+                  <p className="mt-3 text-xs font-medium text-[#42658D]">
+                    Credential: {cert.credential}
+                  </p>
+                )}
+                <p className="mt-3 text-xs font-semibold text-[#315B88]">
+                  Lihat detail <span aria-hidden="true">→</span>
+                </p>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </div>
 
-							{/* Link ke PDF */}
-							<a
-								href={cert.pdf}
-								target="_blank"
-								rel="noopener"
-								className="absolute inset-0"
-								onClick={(e) => e.stopPropagation()}
-								aria-label="View PDF"
-							/>
-						</motion.div>
-					))}
-				</div>
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1D33]/65 p-4 backdrop-blur-sm"
+            onClick={() => setSelected(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 15 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 15 }}
+              className="bg-white text-[#172B4D] rounded-2xl p-5 md:p-6 max-w-2xl w-full relative shadow-xl max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="absolute top-3 right-3 z-10 rounded-full bg-white p-2 text-slate-500 shadow-sm hover:text-red-500"
+                onClick={() => setSelected(null)}
+                aria-label="Tutup"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-				{/* Modal Preview */}
-				<AnimatePresence>
-					{selected && (
-						<motion.div
-							initial={{ opacity: 0 }}
-							animate={{ opacity: 1 }}
-							exit={{ opacity: 0 }}
-							className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
-							onClick={() => setSelected(null)}
-						>
-							<motion.div
-								initial={{ scale: 0.95 }}
-								animate={{ scale: 1 }}
-								exit={{ scale: 0.95 }}
-								className="bg-white dark:bg-neutral-900 text-black dark:text-white rounded-2xl p-6 max-w-2xl w-full relative shadow-xl border"
-								onClick={(e) => e.stopPropagation()}
-							>
-								<button
-									className="absolute top-3 right-3 text-gray-500 dark:text-gray-300 hover:text-red-500"
-									onClick={() => setSelected(null)}
-									aria-label="Close"
-								>
-									<X className="w-6 h-6" />
-								</button>
+              <img
+                src={selected.image}
+                alt={selected.title}
+                className="w-full h-auto max-h-[60vh] object-contain rounded-xl mb-5"
+              />
 
-								<img
-                                    src={selected.image}
-                                    alt={selected.title}
-                                    className="w-full h-auto max-h-[80vh] object-contain rounded-xl mb-4 shadow-md"
-                                />
-								<h3 className="font-bold text-lg mb-1">{selected.title}</h3>
-								<p className="text-gray-500 dark:text-gray-300 text-sm mb-2">
-									{selected.issuer}, {selected.year}
-								</p>
-								<a
-									href={selected.pdf}
-									target="_blank"
-									rel="noopener"
-									className="text-blue-600 dark:text-blue-400 underline text-sm"
-								>
-									View Full PDF
-								</a>
-							</motion.div>
-						</motion.div>
-					)}
-				</AnimatePresence>
-			</div>
-		</section>
-	)
+              <h3 className="font-bold text-xl mb-2">
+                {selected.title}
+              </h3>
+              <p className="text-slate-500 text-sm">
+                {selected.issuer}, {selected.year}
+              </p>
+
+              {selected.credential && (
+                <div className="mt-4 space-y-2 text-sm text-slate-600">
+                  <p>
+                    <span className="font-semibold text-[#172B4D]">Nomor sertifikat:</span>{" "}
+                    {selected.credential}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-[#172B4D]">Masa berlaku:</span>{" "}
+                    3 tahun sejak tanggal penerbitan
+                  </p>
+                  <p>
+                    <span className="font-semibold text-[#172B4D]">Berlaku sampai:</span>{" "}
+                    {selected.validUntil}
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                {selected.pdf && (
+                  <a
+                    href={selected.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#17365D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#244B78]"
+                  >
+                    Lihat <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+
+                {selected.verificationUrl && (
+                  <a
+                    href={selected.verificationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#17365D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#244B78]"
+                  >
+                    Verifikasi Sertifikat <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  )
 }

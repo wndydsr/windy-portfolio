@@ -79,17 +79,17 @@ export default function ContactSection() {
       icon: <Github className="h-5 w-5" />,
       href: "https://github.com/wndydsr",
       description: "Code Repository",
-      color: "bg-purple-100 text-purple-600 border-purple-200",
+      color: "bg-[#EAF0F7] text-[#24466F] border-[#DCE4EE]",
       hoverColor: "hover:bg-purple-200",
       interactive: true,
     },
     {
       name: "Email",
       icon: <Mail className="h-5 w-5" />,
-      href: "https://mail.google.com/mail/?view=cm&to=windydestianasari@gmail.com",
+      href: "https://mail.google.com/mail/?view=cm&to=windaydes@gmail.com",
       target: "_blank",
       rel: "noopener noreferrer",
-      description: "windydestianasari@gmail.com",
+      description: "windaydes@gmail.com",
       color: "bg-blue-100 text-blue-600 border-blue-200",
       hoverColor: "hover:bg-blue-200",
       interactive: true,
@@ -99,20 +99,20 @@ export default function ContactSection() {
       icon: <Instagram className="h-5 w-5" />,
       href: "https://instagram.com/wndydsr_",
       description: "More about me",
-      color: "bg-purple-100 text-purple-600 border-purple-200",
+      color: "bg-[#EAF0F7] text-[#24466F] border-[#DCE4EE]",
       hoverColor: "hover:bg-purple-200",
       interactive: true,
     },
   ]
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-br from-purple-50/50 via-white to-blue-50/50" ref={ref}>
+    <section id="contact" className="py-20 bg-[#F3F6FA]" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div variants={containerVariants} initial="hidden" animate={inView ? "visible" : "hidden"}>
           <motion.div variants={itemVariants} className="text-center mb-12">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">Get In Touch</h2>
-            <div className="h-1 w-16 bg-purple-500 mx-auto"></div>
-            <p className="mt-4 text-gray-700 max-w-2xl mx-auto">
+            <h2 className="text-xl md:text-2xl font-bold text-[#172B4D] mb-2">Get In Touch</h2>
+            <div className="h-1 w-16 bg-[#547AA5] mx-auto"></div>
+            <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
               I'm always open to discussing new opportunities and exciting projects
             </p>
           </motion.div>
@@ -132,7 +132,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     placeholder="Your full name"
                     required
-                    className="w-full border-purple-200 focus:border-purple-400 focus:ring-purple-400"
+                    className="w-full border-[#DCE4EE] focus:border-[#547AA5] focus:ring-[#547AA5]"
                   />
                 </div>
                 <div>
@@ -147,7 +147,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     placeholder="your.email@example.com"
                     required
-                    className="w-full border-purple-200 focus:border-purple-400 focus:ring-purple-400"
+                    className="w-full border-[#DCE4EE] focus:border-[#547AA5] focus:ring-[#547AA5]"
                   />
                 </div>
                 <div>
@@ -161,12 +161,12 @@ export default function ContactSection() {
                     onChange={handleChange}
                     placeholder="Tell me about your project or opportunity..."
                     required
-                    className="w-full min-h-[120px] border-purple-200 focus:border-purple-400 focus:ring-purple-400"
+                    className="w-full min-h-[120px] border-[#DCE4EE] focus:border-[#547AA5] focus:ring-[#547AA5]"
                   />
                 </div>
                 <Button
                   type="submit"
-                  className="w-full bg-purple-500 hover:bg-purple-600 text-white shadow-sm hover:shadow-md transition-all duration-300"
+                  className="w-full bg-[#172B4D] hover:bg-[#24466F] text-white shadow-sm hover:shadow-md transition-all duration-300"
                 >
                   Send Message
                   <Send className="ml-2 h-4 w-4" />
