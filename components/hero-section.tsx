@@ -32,7 +32,7 @@ export default function HeroSection() {
                 <Link href="#projects">Lihat Proyek <ArrowUpRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild variant="outline" className="border-[#AEBFD3] text-[#172B4D] hover:bg-[#EAF0F7] rounded-md px-6 py-6">
-                <a href="/cvwindy.pdf" download>Unduh CV <Download className="ml-2 h-4 w-4" /></a>
+                <a href="/Windy_CV.pdf" download>Unduh CV <Download className="ml-2 h-4 w-4" /></a>
               </Button>
             </div>
             <div className="pt-4 flex flex-wrap gap-x-6 gap-y-2 justify-center md:justify-start text-sm text-[#65758A]">

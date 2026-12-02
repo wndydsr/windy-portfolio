@@ -86,10 +86,10 @@ export default function ContactSection() {
     {
       name: "Email",
       icon: <Mail className="h-5 w-5" />,
-      href: "https://mail.google.com/mail/?view=cm&to=windaydes@gmail.com",
+      href: "https://mail.google.com/mail/?view=cm&to=windayds@gmail.com",
       target: "_blank",
       rel: "noopener noreferrer",
-      description: "windaydes@gmail.com",
+      description: "windayds@gmail.com",
       color: "bg-blue-100 text-blue-600 border-blue-200",
       hoverColor: "hover:bg-blue-200",
       interactive: true,
