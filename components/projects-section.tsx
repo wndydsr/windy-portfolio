@@ -373,13 +373,6 @@ export default function ProjectsSection() {
                       className="max-h-[65vh] max-w-full object-contain"
                     />
                   </div>
-
-                  {selectedProject.conceptCover && (
-                    <p className="mt-3 text-xs leading-5 text-slate-500">
-                      Gambar ini merupakan ilustrasi konsep untuk kebutuhan portofolio,
-                      bukan tangkapan layar aplikasi.
-                    </p>
-                  )}
                 </div>
 
                 <div className="p-6 md:p-9">
