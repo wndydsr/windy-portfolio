@@ -54,7 +54,7 @@ export default function OrganizationsSection() {
                       Internship
                     </p>
                     <h3 className="text-xl font-semibold text-[#172B4D]">
-                      UI/UX Designer Intern
+                      UI/UX Designer Intern & Project PIC
                     </h3>
 
                     <p className="text-sm text-slate-600 mt-1 flex items-center gap-2">
@@ -70,31 +70,51 @@ export default function OrganizationsSection() {
                 </div>
 
                 <p className="mt-5 text-sm text-slate-600 leading-relaxed">
-                  Melaksanakan kegiatan magang sebagai UI/UX Designer
-                  dengan berkontribusi dalam perancangan antarmuka dan
-                  pengalaman pengguna pada sistem pengelolaan layanan
-                  laundry sepatu dan penjualan produk berbasis web dan mobile.
+                   Melaksanakan kegiatan magang sebagai UI/UX Designer sekaligus
+                    Project PIC pada pengembangan sistem pengelolaan layanan laundry
+                    sepatu dan penjualan produk berbasis web dan mobile di PT Vras
+                    Inrhema Rapha.
                 </p>
 
                 <div className="mt-5">
                   <p className="text-sm font-semibold text-[#24466F] mb-2">
                     Tanggung Jawab
                   </p>
-                  <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
-                    <li>
-                      Merancang desain antarmuka untuk aplikasi web dan mobile.
-                    </li>
-                    <li>
-                      Menyusun alur penggunaan dan prototipe aplikasi menggunakan Figma.
-                    </li>
-                    <li>
-                      Mengembangkan rancangan UI/UX untuk sistem ShoesCare.
-                    </li>
-                  </ul>
+                    <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+                      <li>
+                        Merancang desain antarmuka dan alur penggunaan sistem
+                        berbasis web dan mobile menggunakan Figma.
+                      </li>
+                      <li>
+                        Mengoordinasikan jadwal Sprint Planning dan Sprint Review
+                        bersama anggota tim.
+                      </li>
+                      <li>
+                        Berpartisipasi dalam menentukan estimasi Story Point
+                        berdasarkan backlog pekerjaan.
+                      </li>
+                      <li>
+                        Memantau dan mendokumentasikan backlog, Story Point,
+                        serta estimasi pengerjaan sprint secara berkala
+                        menggunakan Google Docs.
+                      </li>
+                      <li>
+                        Berkoordinasi dengan anggota tim untuk memantau
+                        perkembangan pekerjaan sesuai target proyek.
+                      </li>
+                    </ul>
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {["Figma", "UI/UX Design", "Prototyping"].map((skill) => (
+                  {[
+                    "Figma",
+                    "UI/UX Design",
+                    "Project Coordination",
+                    "Agile/Scrum",
+                    "Sprint Planning",
+                    "Sprint Review",
+                    "Backlog Management",
+                  ].map((skill) => (
                     <span
                       key={skill}
                       className="text-xs font-medium text-[#385879] bg-[#EAF0F7] px-3 py-1.5 rounded-full"
